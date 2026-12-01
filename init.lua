@@ -7,7 +7,6 @@ require("config.lazy")
 -- Plugin Imports
 local oil = require("oil")
 local telescope = require("telescope.builtin")
-local annotate = require("annotate")
 
 -- Customize Options
 option.relativenumber = true
@@ -51,5 +50,27 @@ keymap.set("n", "<leader>o", oil.open_float)
 keymap.set("n", "<leader>ff", telescope.find_files)
 keymap.set("n", "<leader>fg", telescope.live_grep)
 keymap.set("v", "<leader>y", '"+y', { noremap = true })
-keymap.set("n", "<leader>a", annotate.create_annotation, { noremap = true })
-keymap.set("n", "<leader>da", annotate.delete_annotation, { noremap = true })
+
+function OpenCopilot()
+  vim.cmd('botright vnew')
+  -- Launches the copilot-cli interpreter (or your specific command)
+  vim.cmd('term copilot')
+  vim.cmd('startinsert')
+end
+
+function ResumeCopilot()
+  vim.cmd('botright vnew')
+  -- Launches the copilot-cli interpreter (or your specific command)
+  vim.cmd('term copilot --resume')
+  vim.cmd('startinsert')
+end
+
+function OpenTerminal()
+	vim.cmd('botright vnew')
+	vim.cmd('term')
+	vim.cmd('startinsert')
+end
+
+keymap.set("n", "<leader>cn", OpenCopilot)
+keymap.set("n", "<leader>cr", ResumeCopilot)
+keymap.set("n", "<leader>t", OpenTerminal)

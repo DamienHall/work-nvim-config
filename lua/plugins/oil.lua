@@ -1,7 +1,6 @@
 return {
   'stevearc/oil.nvim',
   ---@module 'oil'
-  ---@type oil.SetupOpts
   opts = {
       float = {
           preview_split = "right"
@@ -19,6 +18,8 @@ return {
 						".netrc",
 						".github",
 						".gitignore",
+						".golangci.yml",
+						".dockerignore",
 					}
 
 					local m = name:match("^%.")
