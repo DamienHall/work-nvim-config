@@ -5,10 +5,10 @@ return {
 		"hrsh7th/cmp-nvim-lsp",						-- lsp reccomendations in autocomplete
         "hrsh7th/cmp-buffer",
         "hrsh7th/nvim-cmp",
+		"mfussenegger/nvim-jdtls",
 		{ "antosha417/nvim-lsp-file-operations", config = true },	-- rename files and update imports
 	},
 	config = function()
-		local lspconfig = require("lspconfig")
 		local cmp_nvim_lsp = require("cmp_nvim_lsp")
 		local opts = { noremap = true, silent = true }
 		local keymap = vim.keymap
@@ -42,7 +42,7 @@ return {
 			"lua_ls",
 			"pylsp",
 			"gopls",
-			 "java_language_server",
+			 "jdtls",
 		}
 
 		for _, server in ipairs(lsp_servers) do
@@ -52,6 +52,11 @@ return {
 			}
 
 			if server == "lua_ls" then
+				configuration.init_options = {
+					extendedClientCapabilities = {
+						classFileContentsSupport = true,
+					},
+				}
 				configuration.settings = {
 					Lua = {
 						diagnostics = {
@@ -59,9 +64,23 @@ return {
 						}
 					}
 				}
+			elseif server == "jdtls" then
+				configuration.cmd_env = { JAVA_HOME = "/usr/lib/jvm/java-25-openjdk-amd64" }
+				configuration.settings = {
+					java = {
+						import = {
+							gradle = {
+								java = {
+									home = "/usr/lib/jvm/java-21-openjdk-amd64",
+								},
+							},
+						},
+					},
+				}
 			end
 
-			lspconfig[server].setup(configuration)
+			vim.lsp.config(server, configuration)
+			vim.lsp.enable(server)
 		end
 	end
 }

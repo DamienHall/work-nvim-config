@@ -8,7 +8,8 @@ return {
 				"vim",
 				"go",
 				"javascript",
-				"python"
+				"python",
+				"java"
 			},
 			sync_install = true,
 			auto_install = true,

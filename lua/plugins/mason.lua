@@ -25,7 +25,7 @@ return {
 				"lua_ls",			-- Lua
 				-- "pylsp",			-- Python
 				"gopls",			-- Go
-				-- throwing error right now... "java_language_server",		-- Java
+				"jdtls",		-- Java
 			},
 			automatic_enable = false, -- prevents Mason from attatching LSPs
 			automatic_installation = true
